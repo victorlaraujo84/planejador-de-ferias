@@ -12,7 +12,7 @@ export interface ServiceAdherenceLevel {
   name: string; // e.g. "Alta", "Média", "Baixa"
   description: string;
   weight: number; // e.g. 3, 2, 1
-  color: string; // "rose" | "amber" | "indigo" | "emerald"
+  color: 'rose' | 'amber' | 'indigo' | 'emerald';
   active: boolean;
 }
 
@@ -30,6 +30,8 @@ export interface PeriodStatus {
   id: string;
   name: string; // e.g. "Proposto", "Aprovado", "Gozado", "Cancelado", "Rejeitado"
   isFinal: boolean;
+  consumesBalance: boolean; // Zero-hardcode: controls if periods with this status deduct from balance
+  blocksOverlap: boolean; // Zero-hardcode: controls if periods with this status occupy calendar / block overlap
   order: number;
   active: boolean;
 }
@@ -49,7 +51,8 @@ export interface PeriodType {
 
 export interface VacationPolicy {
   id: string;
-  teamId?: string; // undefined = global
+  teamId?: string; // undefined = global rule
+  effectiveFrom?: string; // YYYY-MM-DD
   daysPerCycle: number; // 30
   minDuration: number; // 5
   maxDuration: number; // 30
@@ -57,6 +60,7 @@ export interface VacationPolicy {
   minDaysPerFraction: number; // 5
   minDaysForMainFraction: number; // 14
   minAdvanceNoticeDays: number; // 30
+  minIntervalBetweenPeriodsDays: number; // 30
   allowStartFriday: boolean; // false
   allowStartWeekend: boolean; // false
   concessiveDeadlineDays: number; // 335
